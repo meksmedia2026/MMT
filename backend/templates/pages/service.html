@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% import "components/macros.html" as ui with context %}
+{% block content %}
+<section class="service-head"><div class="wrap service-head-inner">
+  <div>{{ ui.breadcrumbs([("Services", "/services"), (service.title, "")]) }}<h1>{{ service.title }}</h1>{% if service.summary %}<p class="lead">{{ service.summary }}</p>{% endif %}
+  <div class="actions"><a class="button" href="/request-quote?service={{ service.slug }}">Request a quote</a>{% if company.phone %}<a class="button outline" href="tel:+{{ company.phone | digits }}">{{ ui.icon("phone") }}{{ company.phone }}</a>{% endif %}</div></div>
+  {% if service.cover_url %}<div class="service-cover">{{ ui.photo(service.cover_url, service.cover_alt or service.title ~ " by " ~ company.name, "(min-width: 900px) 600px, 100vw", "", True) }}</div>{% endif %}
+</div></section>
+{% if service.description or service.features %}
+<section class="section"><div class="wrap service-body">
+  {% if service.description %}<div class="prose large">{{ service.description | rich_text }}</div>{% endif %}
+  {% if service.features %}<aside><h2>What the work covers</h2><ul class="ticks">{% for f in service.features %}<li>{{ ui.icon("check") }}{{ f }}</li>{% endfor %}</ul></aside>{% endif %}
+</div></section>
+{% endif %}
+{% if media %}<section class="section raised"><div class="wrap"><div class="section-head"><h2>{{ service.title }} jobs</h2></div><div class="media-grid">{% for m in media %}{{ ui.media_card(m) }}{% endfor %}</div></div></section>{% endif %}
+{% if faqs %}<section class="section"><div class="wrap two-col"><div><h2>Questions about {{ service.title }}</h2></div>{{ ui.faq_list(faqs) }}</div></section>{% endif %}
+{% if areas %}<section class="section slim"><div class="wrap two-col"><div><h2>Where we work</h2></div><p class="areas">{{ areas | join(", ") }}.</p></div></section>{% endif %}
+{% if others %}<section class="section raised-soft"><div class="wrap two-col"><div><h2>Other services</h2></div><ul class="link-list">{% for s in others %}<li><a href="/services/{{ s.slug }}">{{ ui.icon(s.icon) }}<span>{{ s.title }}</span>{{ ui.icon("arrow-right") }}</a></li>{% endfor %}</ul></div></section>{% endif %}
+{{ ui.call_band(company, "Get a price for " ~ service.title, "Send your state and a few details. You will get an itemised quotation.", service.slug) }}
+{% endblock %}

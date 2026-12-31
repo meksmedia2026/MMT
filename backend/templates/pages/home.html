@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% import "components/macros.html" as ui with context %}
+{% block content %}
+<section class="hero">
+  {% if page.hero_image %}{{ ui.photo(page.hero_image, company.name ~ " installers at work", "100vw", "hero-image", True) }}{% endif %}
+  <div class="wrap hero-inner">
+    <h1>{{ page.hero_title }}</h1>
+    {% if page.hero_text %}<p class="lead">{{ page.hero_text }}</p>{% endif %}
+    <div class="actions"><a class="button" href="/request-quote">Request a quote</a>
+    {% if company.whatsapp %}<a class="button outline" href="https://wa.me/{{ company.whatsapp | digits }}" rel="noopener" target="_blank">{{ ui.icon("brand-whatsapp") }}Message on WhatsApp</a>{% endif %}</div>
+  </div>
+</section>
+
+{% if page.stats %}
+<section class="figures" aria-label="Figures"><dl class="wrap">{% for s in page.stats %}<div><dd>{{ s.value }}</dd><dt>{{ s.label }}</dt></div>{% endfor %}</dl></section>
+{% endif %}
+
+{% if page.system_title %}
+<section class="section system">
+  <div class="wrap">
+    <div class="section-head split"><h2>{{ page.system_title }}</h2>{% if page.system_text %}<p>{{ page.system_text }}</p>{% endif %}</div>
+    <div class="circuit">
+      <ol class="chain">
+        <li>{{ ui.icon("solar-panel") }}<span>Solar panels</span></li>
+        <li>{{ ui.icon("plug-zap") }}<span>Inverter</span></li>
+        <li>{{ ui.icon("battery-charging") }}<span>Battery</span></li>
+        <li>{{ ui.icon("cable") }}<span>Distribution board</span></li>
+      </ol>
+      <ul class="loads">
+        <li>{{ ui.icon("lightbulb") }}<span>Lights and sockets</span></li>
+        <li>{{ ui.icon("cctv") }}<span>CCTV cameras</span></li>
+        <li>{{ ui.icon("satellite-dish") }}<span>DSTV and GOTV</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if services %}
+<section class="section paper" id="services">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ page.services_title or "Services" }}</h2></div>
+    <ul class="service-list">
+      {% for s in services %}
+      <li><a class="service-row" href="/services/{{ s.slug }}">
+        <h3>{{ s.title }}</h3><p>{{ s.summary or s.description | excerpt(150) }}</p>
+        <span class="service-media">{% if s.cover_url %}{{ ui.photo(s.cover_url, s.cover_alt or s.title, "(min-width: 900px) 300px, 100vw") }}{% else %}{{ ui.icon(s.icon, "big") }}{% endif %}</span>
+        {{ ui.icon("arrow-up-right", "row-arrow") }}
+      </a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{% if photos or videos %}
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head split"><h2>{{ page.work_title or "Recent work" }}</h2><div>{% if page.work_text %}<p>{{ page.work_text }}</p>{% endif %}<a class="text-link" href="/gallery">See the full gallery{{ ui.icon("arrow-right") }}</a></div></div>
+    <div class="media-grid">{% for m in videos + photos %}{{ ui.media_card(m) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if page.process %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ page.process_title }}</h2></div>
+    <ol class="steps">{% for step in page.process %}<li><h3>{{ step.title }}</h3><p>{{ step.text }}</p></li>{% endfor %}</ol>
+  </div>
+</section>
+{% endif %}
+
+{% if reviews %}
+<section class="section raised">
+  <div class="wrap">
+    <div class="section-head split"><h2>What clients say</h2><div><a class="text-link" href="/testimonials">Read every review{{ ui.icon("arrow-right") }}</a></div></div>
+    <div class="reviews">{% for r in reviews[:3] %}{{ ui.review_card(r) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if faqs %}
+<section class="section raised-soft">
+  <div class="wrap two-col"><div><h2>{{ page.faq_title or "Questions" }}</h2><a class="text-link" href="/faqs">All questions{{ ui.icon("arrow-right") }}</a></div>{{ ui.faq_list(faqs) }}</div>
+</section>
+{% endif %}
+
+<section class="section paper" id="contact">
+  <div class="wrap two-col"><div><h2>{{ page.quote_title or "Request a quote" }}</h2>{% if page.quote_text %}<p class="lead">{{ page.quote_text }}</p>{% endif %}{{ ui.contact_list(company) }}</div>
+  {{ ui.quote_form(services, states, extras) }}</div>
+</section>
+{% endblock %}

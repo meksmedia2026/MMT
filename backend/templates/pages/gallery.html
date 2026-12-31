@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% import "components/macros.html" as ui with context %}
+{% block content %}
+<section class="page-head"><div class="wrap">{{ ui.breadcrumbs([("Gallery", "")]) }}<h1>{{ page.title }}</h1>{% if page.intro %}<p class="lead">{{ page.intro }}</p>{% endif %}</div></section>
+<section class="section flush"><div class="wrap">
+{% if counts.photos and counts.videos %}<nav class="filters" aria-label="Filter gallery">{% for name, key in [("Everything",""),("Photos","photos"),("Videos","videos")] %}<a href="/gallery{% if key %}?type={{ key }}{% endif %}"{% if active == key %} aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}</nav>{% endif %}
+{% if items %}<div class="media-grid">{% for m in items %}{{ ui.media_card(m) }}{% endfor %}</div>
+{% if pages > 1 %}{% set link = "/gallery?" ~ ("type=" ~ active ~ "&" if active else "") ~ "page=" %}<nav class="pager" aria-label="Pages">{% if number > 1 %}<a class="button outline small" href="{{ link }}{{ number - 1 }}" rel="prev">Newer</a>{% endif %}<span>Page {{ number }} of {{ pages }}</span>{% if number < pages %}<a class="button outline small" href="{{ link }}{{ number + 1 }}" rel="next">Older</a>{% endif %}</nav>{% endif %}
+{% else %}<div class="empty"><h2>Photos from our jobs are on the way</h2><p>For now, ask us on WhatsApp and we will send pictures of work like yours.</p>{% if company.whatsapp %}<a class="button" href="https://wa.me/{{ company.whatsapp | digits }}" rel="noopener" target="_blank">{{ ui.icon("brand-whatsapp") }}Ask for pictures</a>{% endif %}</div>{% endif %}
+</div></section>
+{{ ui.call_band(company, "Want something like this?", "Tell us about your place and we will price it.") }}
+{% endblock %}

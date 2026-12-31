@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "components/macros.html" as ui with context %}
+{% block content %}
+<section class="page-head"><div class="wrap">{{ ui.breadcrumbs([("Testimonials", "/testimonials"), ("Leave a review", "")]) }}<h1>{{ page.title }}</h1>{% if page.intro %}<p class="lead">{{ page.intro }}</p>{% endif %}</div></section>
+<section class="section flush"><div class="wrap narrow">
+<form class="form" action="/api/testimonials" method="post" enctype="multipart/form-data" data-form data-done="Thank you. Your review will appear on the site once we have checked it." novalidate>
+  <div class="field-row"><div class="field"><label for="name">Name</label><input id="name" name="name" required maxlength="160" autocomplete="name" aria-describedby="name-error">{{ ui.field_error("name") }}</div>{{ ui.state_select(states) }}</div>
+  <fieldset class="field rating"><legend>Your rating</legend><div class="rating-stars">{% for n in range(5, 0, -1) %}<input class="sr" type="radio" id="star{{ n }}" name="rating" value="{{ n }}" required><label for="star{{ n }}"><span class="sr">{{ n }} out of 5</span><span aria-hidden="true">★</span></label>{% endfor %}</div>{{ ui.field_error("rating") }}</fieldset>
+  <div class="field"><label for="text">Your review</label><textarea id="text" name="text" rows="6" required minlength="10" maxlength="2000" aria-describedby="text-error"></textarea>{{ ui.field_error("text") }}</div>
+  <div class="field"><label for="file">Photo or video <span class="optional">optional</span></label><input id="file" name="file" type="file" accept="image/*,video/*" data-image-mb="5" data-video-mb="50" aria-describedby="file-hint file-error"><p class="hint" id="file-hint">Photos up to 5 MB, videos up to 50 MB.</p>{{ ui.field_error("file") }}<div class="preview" data-preview hidden></div></div>
+  {{ ui.trap() }}
+  <progress class="progress" max="100" value="0" data-progress hidden aria-label="Upload progress"></progress>
+  <p class="form-error" role="alert" data-form-error hidden></p>
+  <button class="button" type="submit" data-busy="Sending">Send review</button>
+</form></div></section>
+{% endblock %}

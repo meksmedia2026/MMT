@@ -1,0 +1,25 @@
+# Web framework and server
+fastapi==0.170.8
+starlette==1.11.2
+uvicorn[standard]==0.58.0
+jinja2==3.1.6
+python-multipart==0.0.37
+
+# Settings and validation
+pydantic[email]==2.14.4
+pydantic-settings==2.16.4
+python-dotenv==1.2.5
+
+# MongoDB, Redis and outgoing requests
+pymongo==4.20.3
+redis==8.2.1
+httpx==0.29.0
+
+# Sign-in
+bcrypt==5.1.0
+pyjwt==2.15.1
+
+# Photos, videos and PDF quotations
+cloudinary==1.49.0
+pillow==13.0.0
+reportlab==5.2.0

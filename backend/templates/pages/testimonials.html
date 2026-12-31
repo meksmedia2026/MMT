@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% import "components/macros.html" as ui with context %}
+{% block content %}
+<section class="page-head"><div class="wrap">{{ ui.breadcrumbs([("Testimonials", "")]) }}<h1>{{ page.title }}</h1>{% if page.intro %}<p class="lead">{{ page.intro }}</p>{% endif %}<div class="actions"><a class="button" href="/submit-testimonials">Leave a review</a></div></div></section>
+<section class="section flush"><div class="wrap">{% if reviews %}<div class="reviews columns">{% for r in reviews %}{{ ui.review_card(r) }}{% endfor %}</div>{% else %}<div class="empty"><h2>No reviews published yet</h2><p>Have we worked for you? Yours could be the first.</p></div>{% endif %}</div></section>
+{% endblock %}

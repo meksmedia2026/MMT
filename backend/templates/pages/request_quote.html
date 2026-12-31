@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% import "components/macros.html" as ui with context %}
+{% block content %}
+<section class="page-head"><div class="wrap">{{ ui.breadcrumbs([("Request a quote", "")]) }}<h1>{{ page.title }}</h1>{% if page.intro %}<p class="lead">{{ page.intro }}</p>{% endif %}</div></section>
+<section class="section flush"><div class="wrap form-layout">{{ ui.quote_form(services, states, extras, chosen) }}<aside class="side"><h2>Prefer to talk?</h2>{{ ui.contact_list(company) }}</aside></div></section>
+{% endblock %}

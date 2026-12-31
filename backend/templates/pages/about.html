@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% import "components/macros.html" as ui with context %}
+{% block content %}
+<section class="page-head"><div class="wrap">{{ ui.breadcrumbs([("About", "")]) }}<h1>{{ page.title }}</h1>{% if page.intro %}<p class="lead">{{ page.intro }}</p>{% endif %}</div></section>
+{% if page.image %}<div class="wrap wide-photo">{{ ui.photo(page.image, company.name ~ " installation work", "(min-width: 1240px) 1200px, 100vw", "", True) }}</div>{% endif %}
+{% set story = [("Our mission", page.mission), ("Our vision", page.vision), ("Our history", page.history)] | selectattr(1) | list %}
+{% if story %}
+<section class="section"><div class="wrap story">{% for name, text in story %}<article><h2>{{ name }}</h2><div class="prose large">{{ text | rich_text }}</div></article>{% endfor %}</div></section>
+{% endif %}
+{% if page["values"] %}
+<section class="section paper"><div class="wrap two-col"><div><h2>{{ page.values_title }}</h2></div><dl class="points">{% for v in page["values"] %}<div><dt>{{ v.title }}</dt><dd>{{ v.text }}</dd></div>{% endfor %}</dl></div></section>
+{% endif %}
+{% if team %}
+<section class="section"><div class="wrap"><div class="section-head"><h2>{{ page.team_title or "Our team" }}</h2></div>
+<ul class="team">{% for m in team %}<li>{% if m.photo %}<img src="{{ resize(m.photo, 480, 560) }}" alt="{{ m.name }}, {{ m.position }} at {{ company.name }}" width="480" height="560" loading="lazy" decoding="async">{% endif %}<h3>{{ m.name }}</h3><p class="role">{{ m.position }}</p>{% if m.desc %}<div class="prose">{{ m.desc | rich_text }}</div>{% endif %}</li>{% endfor %}</ul></div></section>
+{% endif %}
+{% if services %}
+<section class="section"><div class="wrap two-col"><div><h2>What we do</h2></div><ul class="link-list">{% for s in services %}<li><a href="/services/{{ s.slug }}">{{ ui.icon(s.icon) }}<span>{{ s.title }}</span>{{ ui.icon("arrow-right") }}</a></li>{% endfor %}</ul></div></section>
+{% endif %}
+{{ ui.call_band(company, "Have a job in mind?", "Send the details and we will come back with an itemised price.") }}
+{% endblock %}

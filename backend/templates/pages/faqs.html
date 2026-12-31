@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% import "components/macros.html" as ui with context %}
+{% block content %}
+<section class="page-head"><div class="wrap">{{ ui.breadcrumbs([("Questions", "")]) }}<h1>{{ page.title }}</h1>{% if page.intro %}<p class="lead">{{ page.intro }}</p>{% endif %}</div></section>
+<section class="section flush"><div class="wrap stack-xl">{% for name, faqs in groups %}<div class="two-col"><div><h2>{{ name }}</h2></div>{{ ui.faq_list(faqs) }}</div>{% else %}<p class="empty">Answers are being updated. Please contact us with your question.</p>{% endfor %}</div></section>
+{{ ui.call_band(company, "Still have a question?", "Send a message and a person will answer it.") }}
+{% endblock %}

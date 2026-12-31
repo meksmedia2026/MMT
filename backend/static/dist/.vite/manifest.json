@@ -1,0 +1,207 @@
+{
+  "_Materials-DFYT8UKI.js": {
+    "file": "assets/Materials-DFYT8UKI.js",
+    "name": "Materials",
+    "imports": [
+      "frontend-src/dashboards/admin/index.tsx",
+      "_money-cboUZhbo.js",
+      "_Messages-nAwEurql.js"
+    ]
+  },
+  "_Messages-nAwEurql.js": {
+    "file": "assets/Messages-nAwEurql.js",
+    "name": "Messages",
+    "imports": [
+      "frontend-src/dashboards/admin/index.tsx",
+      "_format-C8NWc5WY.js"
+    ]
+  },
+  "_content-C_22W-CM.js": {
+    "file": "assets/content-C_22W-CM.js",
+    "name": "content",
+    "imports": [
+      "frontend-src/dashboards/admin/index.tsx",
+      "_format-C8NWc5WY.js"
+    ]
+  },
+  "_format-C8NWc5WY.js": {
+    "file": "assets/format-C8NWc5WY.js",
+    "name": "format"
+  },
+  "_money-cboUZhbo.js": {
+    "file": "assets/money-cboUZhbo.js",
+    "name": "money"
+  },
+  "frontend-src/dashboards/admin/index.tsx": {
+    "file": "assets/index-BrlcZkID.js",
+    "name": "index",
+    "src": "frontend-src/dashboards/admin/index.tsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "frontend-src/dashboards/admin/tabs/Overview.tsx",
+      "frontend-src/dashboards/admin/tabs/Requests.tsx",
+      "_Messages-nAwEurql.js",
+      "frontend-src/dashboards/admin/tabs/Quotations.tsx",
+      "_Materials-DFYT8UKI.js",
+      "frontend-src/dashboards/admin/tabs/Services.tsx",
+      "frontend-src/dashboards/admin/tabs/Gallery.tsx",
+      "frontend-src/dashboards/admin/tabs/Reviews.tsx",
+      "frontend-src/dashboards/admin/tabs/Questions.tsx",
+      "frontend-src/dashboards/admin/tabs/Pages.tsx",
+      "frontend-src/dashboards/admin/tabs/Team.tsx",
+      "frontend-src/dashboards/admin/tabs/SearchEngines.tsx",
+      "frontend-src/dashboards/admin/tabs/Settings.tsx",
+      "frontend-src/dashboards/admin/tabs/Account.tsx"
+    ],
+    "css": [
+      "assets/index-DTHwn4ni.css"
+    ],
+    "assets": [
+      "assets/archivo-variable-BIYbfcGN.woff2"
+    ]
+  },
+  "frontend-src/dashboards/admin/tabs/Account.tsx": {
+    "file": "assets/Account-Bw4fdzyr.js",
+    "name": "Account",
+    "src": "frontend-src/dashboards/admin/tabs/Account.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "frontend-src/dashboards/admin/index.tsx",
+      "_format-C8NWc5WY.js"
+    ]
+  },
+  "frontend-src/dashboards/admin/tabs/Gallery.tsx": {
+    "file": "assets/Gallery-Bb06Wz5D.js",
+    "name": "Gallery",
+    "src": "frontend-src/dashboards/admin/tabs/Gallery.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "frontend-src/dashboards/admin/index.tsx",
+      "_format-C8NWc5WY.js"
+    ]
+  },
+  "frontend-src/dashboards/admin/tabs/Overview.tsx": {
+    "file": "assets/Overview-8Qhz_17s.js",
+    "name": "Overview",
+    "src": "frontend-src/dashboards/admin/tabs/Overview.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "frontend-src/dashboards/admin/index.tsx",
+      "_format-C8NWc5WY.js",
+      "_money-cboUZhbo.js"
+    ]
+  },
+  "frontend-src/dashboards/admin/tabs/Pages.tsx": {
+    "file": "assets/Pages-CwQ1dRVm.js",
+    "name": "Pages",
+    "src": "frontend-src/dashboards/admin/tabs/Pages.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "frontend-src/dashboards/admin/index.tsx",
+      "_content-C_22W-CM.js",
+      "_format-C8NWc5WY.js"
+    ]
+  },
+  "frontend-src/dashboards/admin/tabs/Questions.tsx": {
+    "file": "assets/Questions-BsbPAZpn.js",
+    "name": "Questions",
+    "src": "frontend-src/dashboards/admin/tabs/Questions.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "frontend-src/dashboards/admin/index.tsx",
+      "_content-C_22W-CM.js"
+    ]
+  },
+  "frontend-src/dashboards/admin/tabs/Quotations.tsx": {
+    "file": "assets/Quotations-BUp-fYOJ.js",
+    "name": "Quotations",
+    "src": "frontend-src/dashboards/admin/tabs/Quotations.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "frontend-src/dashboards/admin/index.tsx",
+      "_format-C8NWc5WY.js",
+      "_money-cboUZhbo.js",
+      "_Messages-nAwEurql.js",
+      "_Materials-DFYT8UKI.js"
+    ]
+  },
+  "frontend-src/dashboards/admin/tabs/Requests.tsx": {
+    "file": "assets/Requests-BkYGej4o.js",
+    "name": "Requests",
+    "src": "frontend-src/dashboards/admin/tabs/Requests.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "frontend-src/dashboards/admin/index.tsx",
+      "_format-C8NWc5WY.js",
+      "_Messages-nAwEurql.js"
+    ]
+  },
+  "frontend-src/dashboards/admin/tabs/Reviews.tsx": {
+    "file": "assets/Reviews-Igrmv1DC.js",
+    "name": "Reviews",
+    "src": "frontend-src/dashboards/admin/tabs/Reviews.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "frontend-src/dashboards/admin/index.tsx",
+      "_format-C8NWc5WY.js"
+    ]
+  },
+  "frontend-src/dashboards/admin/tabs/SearchEngines.tsx": {
+    "file": "assets/SearchEngines-CKjBnXN5.js",
+    "name": "SearchEngines",
+    "src": "frontend-src/dashboards/admin/tabs/SearchEngines.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "frontend-src/dashboards/admin/index.tsx",
+      "_format-C8NWc5WY.js"
+    ]
+  },
+  "frontend-src/dashboards/admin/tabs/Services.tsx": {
+    "file": "assets/Services-xdL3I606.js",
+    "name": "Services",
+    "src": "frontend-src/dashboards/admin/tabs/Services.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "frontend-src/dashboards/admin/index.tsx",
+      "_content-C_22W-CM.js",
+      "_format-C8NWc5WY.js"
+    ]
+  },
+  "frontend-src/dashboards/admin/tabs/Settings.tsx": {
+    "file": "assets/Settings-1_ugdti0.js",
+    "name": "Settings",
+    "src": "frontend-src/dashboards/admin/tabs/Settings.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "frontend-src/dashboards/admin/index.tsx",
+      "_content-C_22W-CM.js"
+    ]
+  },
+  "frontend-src/dashboards/admin/tabs/Team.tsx": {
+    "file": "assets/Team-dpt-pVGP.js",
+    "name": "Team",
+    "src": "frontend-src/dashboards/admin/tabs/Team.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "frontend-src/dashboards/admin/index.tsx",
+      "_content-C_22W-CM.js",
+      "_format-C8NWc5WY.js"
+    ]
+  },
+  "frontend-src/site/main.ts": {
+    "file": "assets/main-DeVhXRPo.js",
+    "name": "main",
+    "src": "frontend-src/site/main.ts",
+    "isEntry": true,
+    "css": [
+      "assets/main-D1-nLpU5.css"
+    ],
+    "assets": [
+      "assets/archivo-variable-BIYbfcGN.woff2"
+    ]
+  },
+  "static/fonts/archivo-variable.woff2": {
+    "file": "assets/archivo-variable-BIYbfcGN.woff2",
+    "src": "static/fonts/archivo-variable.woff2"
+  }
+}

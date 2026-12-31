@@ -1,0 +1,77 @@
+{% import "components/macros.html" as ui with context %}
+<!doctype html>
+<html lang="en-NG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ meta.title }}</title>
+{% if meta.description %}<meta name="description" content="{{ meta.description }}">{% endif %}
+{% if meta.noindex %}<meta name="robots" content="noindex, nofollow">
+{% else %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="{{ meta.canonical }}">
+{% if meta.keywords %}<meta name="keywords" content="{{ meta.keywords | join(', ') }}">{% endif %}
+<meta property="og:site_name" content="{{ company.name }}">
+<meta property="og:locale" content="en_NG">
+<meta property="og:type" content="{{ meta.type }}">
+<meta property="og:title" content="{{ meta.title }}">
+<meta property="og:description" content="{{ meta.description }}">
+<meta property="og:url" content="{{ meta.canonical }}">
+<meta property="og:image" content="{{ meta.image }}">
+<meta property="og:image:alt" content="{{ meta.image_alt }}">
+{% if meta.video %}<meta property="og:video" content="{{ meta.video.url }}">
+<meta property="og:video:type" content="video/{{ 'quicktime' if meta.video.format == 'mov' else meta.video.format or 'mp4' }}">{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}
+{% if seo.google_verification %}<meta name="google-site-verification" content="{{ seo.google_verification }}">{% endif %}
+{% if seo.bing_verification %}<meta name="msvalidate.01" content="{{ seo.bing_verification }}">{% endif %}
+{% if seo.yandex_verification %}<meta name="yandex-verification" content="{{ seo.yandex_verification }}">{% endif %}
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="{{ brand().icon_url(48) }}" type="image/png" sizes="48x48">
+<link rel="icon" href="{{ brand().icon_url(192) }}" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{{ brand().icon_url(180) }}">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="{{ vite_asset('static/fonts/archivo-variable.woff2') }}" as="font" type="font/woff2" crossorigin>
+{% if meta.preload_image %}<link rel="preload" as="image" href="{{ resize(meta.preload_image, 1536) }}"{% if srcset(meta.preload_image) %} imagesrcset="{{ srcset(meta.preload_image) }}" imagesizes="100vw"{% endif %} fetchpriority="high">{% endif %}
+{{ vite_styles("frontend-src/site/main.ts") }}
+{% for block in meta.schema %}<script type="application/ld+json">{{ block | tojson }}</script>
+{% endfor %}
+{{ vite_scripts("frontend-src/site/main.ts") }}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="/">{{ ui.logo(company) }}</a>
+    <nav class="nav" aria-label="Main">
+      {% for name, href in [("Services","/services"),("Gallery","/gallery"),("About","/about"),("Testimonials","/testimonials"),("Contact","/contact")] %}
+      <a href="{{ href }}"{% if path == href or path.startswith(href ~ "/") %} aria-current="page"{% endif %}>{{ name }}</a>
+      {% endfor %}
+    </nav>
+    <a class="button small header-cta" href="/request-quote">Request a quote</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>{{ ui.icon("menu") }}<span class="sr">Open menu</span></button>
+  </div>
+</header>
+<dialog class="menu" id="menu" data-menu aria-label="Menu">
+  <div class="menu-top"><a class="brand" href="/">{{ ui.logo(company) }}</a><button class="menu-button" type="button" data-menu-close>{{ ui.icon("x") }}<span class="sr">Close menu</span></button></div>
+  <nav aria-label="Menu">
+    {% for name, href in [("Home","/"),("Services","/services"),("Gallery","/gallery"),("About","/about"),("Testimonials","/testimonials"),("Questions","/faqs"),("Contact","/contact")] %}<a href="{{ href }}"{% if path == href %} aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}
+  </nav>
+  <div class="actions"><a class="button" href="/request-quote">Request a quote</a>{% if company.phone %}<a class="button outline" href="tel:+{{ company.phone | digits }}">{{ ui.icon("phone") }}Call</a>{% endif %}</div>
+</dialog>
+<main id="main" tabindex="-1">
+{% block content %}{% endblock %}
+</main>
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-about"><a class="brand" href="/">{{ ui.logo(company) }}</a>
+      {% if company.description %}<p>{{ company.description }}</p>{% endif %}
+      {{ ui.socials(company) }}</div>
+    {% if nav_services %}<nav aria-label="Services"><h2>Services</h2><ul>{% for s in nav_services[:8] %}<li><a href="/services/{{ s.slug }}">{{ s.title }}</a></li>{% endfor %}</ul></nav>{% endif %}
+    <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="/gallery">Gallery</a></li><li><a href="/testimonials">Testimonials</a></li><li><a href="/faqs">Questions</a></li><li><a href="/privacy">Privacy</a></li></ul></nav>
+    <div><h2>Contact</h2>{{ ui.contact_list(company) }}</div>
+  </div>
+  <div class="wrap footer-end"><p>© {{ current_year() }} {{ company.name }}{% if company.registration_number %}, RC {{ company.registration_number | replace("RC", "") | trim }}{% endif %}</p></div>
+</footer>
+{% if company.whatsapp and path != "/contact" %}<a class="whatsapp" href="https://wa.me/{{ company.whatsapp | digits }}" rel="noopener" target="_blank" aria-label="Message {{ company.name }} on WhatsApp">{{ ui.icon("brand-whatsapp") }}</a>{% endif %}
+</body>
+</html>

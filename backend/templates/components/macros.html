@@ -1,0 +1,109 @@
+{% macro icon(name, cls="") %}<svg class="icon {{ cls }}" aria-hidden="true"><use href="/static/images/icons.svg#{{ name }}"></use></svg>{% endmacro %}
+
+{% macro photo(url, alt, sizes="100vw", cls="", eager=False, width=1536, height=1024) %}
+<img src="{{ resize(url, 960) }}"{% if srcset(url) %} srcset="{{ srcset(url) }}" sizes="{{ sizes }}"{% endif %} alt="{{ alt }}" width="{{ width or 1536 }}" height="{{ height or 1024 }}"{% if cls %} class="{{ cls }}"{% endif %} {% if eager %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}>
+{% endmacro %}
+
+{% macro stars(rating) %}<span class="stars" role="img" aria-label="{{ rating }} out of 5">{% for n in range(1, 6) %}<span{% if n > rating %} class="off"{% endif %}>★</span>{% endfor %}</span>{% endmacro %}
+
+{% macro breadcrumbs(trail) %}
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>{% for name, href in trail %}<li>{% if href %}<a href="{{ href }}">{{ name }}</a>{% else %}<span aria-current="page">{{ name }}</span>{% endif %}</li>{% endfor %}</ol></nav>
+{% endmacro %}
+
+{% macro faq_list(faqs) %}
+<div class="faqs">
+  {% for faq in faqs %}
+  <details class="faq"><summary>{{ faq.question }}{{ icon("plus") }}</summary><div class="prose">{{ faq.answer | rich_text }}</div></details>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro media_card(item) %}
+{% set ratio = (item.width / item.height) if item.width and item.height else 1.5 %}
+<a class="media-card" href="/gallery/{{ item.slug }}" style="--ratio: {{ '%.3f' | format([[ratio, 0.7] | max, 2.1] | min) }}">
+  {% if item.type == "video" %}
+  <img src="{{ item.thumbnail }}" alt="Video: {{ item.title }}" width="1280" height="720" loading="lazy" decoding="async">
+  <span class="play">{{ icon("play") }}</span>
+  {% else %}
+  {{ photo(item.url, item.alt or item.title, "(min-width: 900px) 33vw, 100vw", "", False, item.width, item.height) }}
+  {% endif %}
+  <span class="media-caption"><strong>{{ item.title }}</strong>{% if item.location %}<span>{{ item.location }}</span>{% endif %}</span>
+</a>
+{% endmacro %}
+
+{% macro review_card(review) %}
+<figure class="review">
+  {{ stars(review.rating) }}
+  <blockquote>{{ review.text }}</blockquote>
+  {% if review.media_type == "image" %}
+  <img class="review-media" src="{{ resize(review.media_url, 960) }}" alt="Photo sent by {{ review.name }}" width="960" height="640" loading="lazy" decoding="async">
+  {% elif review.media_type == "video" %}
+  <video class="review-media" src="{{ review.media_url }}" poster="{{ review.media_thumbnail }}" controls preload="none" playsinline></video>
+  {% endif %}
+  <figcaption><strong>{{ review.name }}</strong><span>{{ review.state }}, {{ review.created_at | nice_date }}</span></figcaption>
+</figure>
+{% endmacro %}
+
+{% macro field_error(name) %}<p class="field-error" id="{{ name }}-error" data-error="{{ name }}" hidden></p>{% endmacro %}
+
+{% macro state_select(states) %}
+<div class="field"><label for="state">State</label>
+  <select id="state" name="state" required autocomplete="address-level1" aria-describedby="state-error"><option value="">Choose a state</option>{% for s in states %}<option>{{ s }}</option>{% endfor %}</select>
+  {{ field_error("state") }}</div>
+{% endmacro %}
+
+{% macro trap() %}<div class="trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>{% endmacro %}
+
+{% macro quote_form(services, states, extras, chosen="") %}
+<form class="form" action="/api/quote" method="post" data-form data-done="Thank you. Your request is with us and we will reply using the contact you gave." novalidate>
+  <div class="field-row">
+    <div class="field"><label for="fullname">Full name</label><input id="fullname" name="fullname" required autocomplete="name" maxlength="160" aria-describedby="fullname-error">{{ field_error("fullname") }}</div>
+    <div class="field"><label for="contact">Phone number or email</label><input id="contact" name="contact" required maxlength="160" aria-describedby="contact-error">{{ field_error("contact") }}</div>
+  </div>
+  <div class="field-row">
+    <div class="field"><label for="service">Service</label>
+      <select id="service" name="service" required aria-describedby="service-error"><option value="">Choose a service</option>{% for s in services %}<option{% if s.slug == chosen %} selected{% endif %}>{{ s.title }}</option>{% endfor %}</select>
+      {{ field_error("service") }}</div>
+    {{ state_select(states) }}
+  </div>
+  <fieldset class="field"><legend>Additional requirements</legend><div class="checks">{% for extra in extras %}<label class="check"><input type="checkbox" name="extras" value="{{ extra }}"><span>{{ extra }}</span></label>{% endfor %}</div></fieldset>
+  <div class="field"><label for="date">Preferred installation date <span class="optional">optional</span></label><input id="date" name="date" type="date" data-future aria-describedby="date-error">{{ field_error("date") }}</div>
+  <div class="field"><label for="details">Project details <span class="optional">optional</span></label><textarea id="details" name="details" rows="5" maxlength="5000" aria-describedby="details-error"></textarea>{{ field_error("details") }}</div>
+  {{ trap() }}
+  <p class="form-error" role="alert" data-form-error hidden></p>
+  <button class="button" type="submit" data-busy="Sending">Send request</button>
+  <p class="form-note">We use these details to reply to you. See our <a href="/privacy">privacy page</a>.</p>
+</form>
+{% endmacro %}
+
+{% macro contact_list(company) %}
+<dl class="contacts">
+  {% if company.phone %}<div><dt>{{ icon("phone") }}Phone</dt><dd><a href="tel:+{{ company.phone | digits }}">{{ company.phone }}</a>{% if company.phone_alt %}<br><a href="tel:+{{ company.phone_alt | digits }}">{{ company.phone_alt }}</a>{% endif %}</dd></div>{% endif %}
+  {% if company.whatsapp %}<div><dt>{{ icon("brand-whatsapp") }}WhatsApp</dt><dd><a href="https://wa.me/{{ company.whatsapp | digits }}" rel="noopener" target="_blank">{{ company.whatsapp }}</a></dd></div>{% endif %}
+  {% if company.email %}<div><dt>{{ icon("mail") }}Email</dt><dd><a href="mailto:{{ company.email }}">{{ company.email }}</a></dd></div>{% endif %}
+  {% if company.street %}<div><dt>{{ icon("map-pin") }}Office</dt><dd>{{ company.street }}{% if company.city %}<br>{{ company.city }}{% endif %}{% if company.state %}, {{ company.state }}{% endif %}</dd></div>{% endif %}
+  {% if company.hours %}<div><dt>{{ icon("clock") }}Hours</dt><dd>{{ company.hours }}</dd></div>{% endif %}
+</dl>
+{% endmacro %}
+
+{% macro socials(company) %}
+<ul class="socials">
+  {% for key, name in [("facebook","Facebook"),("instagram","Instagram"),("x","X"),("youtube","YouTube"),("tiktok","TikTok"),("linkedin","LinkedIn"),("google_business","Google")] %}
+  {% if company[key] %}<li><a href="{{ company[key] }}" rel="me noopener" target="_blank" aria-label="{{ company.name }} on {{ name }}">{{ icon("brand-" ~ ("google" if key == "google_business" else key)) }}</a></li>{% endif %}
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{# The logo comes from app/services/brand.py. Never write an image address for it in a template. #}
+{% macro logo(company) %}
+{% set mark = brand() %}
+<img src="{{ mark.dark_url }}" alt="{{ company.name if mark.wide else "" }}" width="{{ mark.dark_size[0] }}" height="{{ mark.dark_size[1] }}" class="brand-logo">{% if not mark.wide %}<span>{{ company.name }}</span>{% endif %}
+{% endmacro %}
+
+{% macro call_band(company, title, text, service="") %}
+<section class="band"><div class="wrap band-inner">
+  <div><h2>{{ title }}</h2><p>{{ text }}</p></div>
+  <div class="actions"><a class="button dark" href="/request-quote{% if service %}?service={{ service }}{% endif %}">Request a quote</a>
+  {% if company.whatsapp %}<a class="button outline-dark" href="https://wa.me/{{ company.whatsapp | digits }}" rel="noopener" target="_blank">{{ icon("brand-whatsapp") }}WhatsApp</a>{% endif %}</div>
+</div></section>
+{% endmacro %}
