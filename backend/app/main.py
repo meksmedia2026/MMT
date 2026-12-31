@@ -1,11 +1,12 @@
 """Meks Media Tech website and dashboard. Run from backend/: uvicorn app.main:app"""
 import asyncio
+import sys
 from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI
 
 from app.core import cache, database
-from app.core.config import STATIC_DIR
+from app.core.config import STATIC_DIR, ConfigurationError, get_settings
 from app.core.errors import register_error_handlers
 from app.core.logging import get_logger
 from app.core.middleware import CachedStaticFiles, register_middleware
@@ -16,9 +17,15 @@ from app.services import keepalive, seed, storage
 
 log = get_logger("app")
 
+try:
+    get_settings()
+except ConfigurationError as problem:
+    sys.exit(f"The website cannot start: {problem}. Set it in the hosting dashboard under Environment, then redeploy.")
+
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    await database.check_connection()
     await database.ensure_indexes()
     await cache.connect()
     await seed.seed_content()

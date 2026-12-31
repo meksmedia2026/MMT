@@ -22,37 +22,36 @@ Keep it private, and never add a `.env` file to it. Passwords go in Render only.
 
 The old repository still holds the old `.env` file. Make it private, or delete it once the new website is live.
 
-## 3. Point your existing Render service at it
+## 3. How Render is set up
 
-Your address, `https://mmt-59av.onrender.com`, belongs to the service you already have. Update that one. A new service would get a different address.
-
-1. In Render open **Account Settings**. Under **Git Deployment Credentials** add the GitHub account `meksmedia2026` and allow it to read the `MMT` repository.
-2. Open **Environment** in your service and set the values in the table below. Do this before changing the source, because Render starts a deploy as soon as you change it.
-3. Open **Settings** and set **Root Directory** to `backend`. Do this before the next step, or the first deploy will not find the files.
-4. Still in **Settings**, under **Build**, next to **Source**, press **Edit**. Choose `meksmedia2026/MMT`, branch `main`, and enter:
+Your service `MMT` already uses this repository. These are the settings it needs, in case you ever have to check or repeat them:
 
 | Setting | Value |
 | --- | --- |
+| Source | `meksmedia2026/MMT`, branch `main` |
+| Root Directory | `backend` |
 | Runtime | Python 3 |
 | Build Command | `pip install -r requirements.txt` |
 | Start Command | `uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'` |
+| Health Check Path | `/api/health` |
 
-5. Set **Health Check Path** to `/api/health`.
-6. When the service shows **Live**, open `https://mmt-59av.onrender.com/api/health`. It should say `connected`.
+Values under **Environment**:
 
-Values for **Environment**:
-
-| Name | What to enter |
+| Name | What it holds |
 | --- | --- |
-| `MONGO_URI` | Same as before, with the new password |
-| `SECRET_KEY` | Your new random text |
-| `ADMIN_EMAIL` | The email you will sign in with |
+| `MONGO_URI` | **Required.** Your MongoDB address, including the user name and password |
+| `SECRET_KEY` | **Required.** Random text of 32 or more characters |
+| `ADMIN_EMAIL` | The email you sign in with |
 | `ADMIN_PASSWORD` | At least 10 characters |
 | `SITE_URL` | `https://mmt-59av.onrender.com`, with no slash at the end |
-| `CLOUDINARY_URL` | Same as before, with the new secret |
-| `SMTP_EMAIL`, `SMTP_PASSWORD` | Your Gmail address and its new app password |
-| `UPSTASH_REDIS_URL` | Leave empty, or enter a new Upstash address. The old one no longer exists |
-| `PING_PLATFORMS` | Leave empty, or `MMT=https://mmt-59av.onrender.com/ping;600` to keep a free server awake |
+| `CLOUDINARY_URL` | Your Cloudinary address. Photo and video uploads need it |
+| `SMTP_EMAIL`, `SMTP_PASSWORD` | A Gmail address and its app password. Only useful on a paid Render plan |
+| `UPSTASH_REDIS_URL` | Optional. Leave it out, or enter a working Upstash address |
+| `PING_PLATFORMS` | `MMT=https://mmt-59av.onrender.com/ping;600` keeps a free server awake |
+
+After you change a value, press **Save, rebuild, and deploy**. When the service shows **Live**, open `https://mmt-59av.onrender.com/api/health`. It should say `connected`.
+
+**The log says "The website cannot start"?** The same line names the setting that is missing or wrong. Correct it under **Environment** and deploy again.
 
 **Page keeps loading and never opens?** Look at **Logs** in Render. The last lines name the setting that is missing or wrong.
 

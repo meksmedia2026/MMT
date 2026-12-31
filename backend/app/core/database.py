@@ -6,8 +6,10 @@ from bson import ObjectId
 from bson.errors import InvalidId
 from fastapi import HTTPException
 from pymongo import ASCENDING, DESCENDING, AsyncMongoClient
+from pymongo.errors import ConfigurationError as MongoAddressError
+from pymongo.errors import OperationFailure, ServerSelectionTimeoutError
 
-from app.core.config import get_settings
+from app.core.config import ConfigurationError, get_settings
 
 _client: AsyncMongoClient | None = None
 
@@ -28,6 +30,21 @@ async def close_db() -> None:
     if _client is not None:
         await _client.close()
         _client = None
+
+
+async def check_connection() -> None:
+    """Stop the start with a readable reason instead of a long driver error."""
+    try:
+        await get_client().admin.command("ping")
+    except OperationFailure:
+        reason = "MongoDB refused the username or password in MONGO_URI"
+    except ServerSelectionTimeoutError:
+        reason = "MongoDB did not answer. In Atlas open Network Access and allow this server's addresses"
+    except (MongoAddressError, ValueError):
+        reason = "MONGO_URI is not a valid MongoDB address. Special characters in the password must be URL-encoded"
+    else:
+        return
+    raise ConfigurationError(reason)
 
 
 async def ensure_indexes() -> None:

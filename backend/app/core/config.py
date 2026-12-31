@@ -2,13 +2,17 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import field_validator, model_validator
+from pydantic import ValidationError, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 TEMPLATES_DIR = BACKEND_DIR / "templates"
 STATIC_DIR = BACKEND_DIR / "static"
 DIST_DIR = STATIC_DIR / "dist"
+
+
+class ConfigurationError(RuntimeError):
+    """A setting is missing or wrong. The message names it and never repeats its value."""
 
 
 class Settings(BaseSettings):
@@ -51,6 +55,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def check_required(self):
+        if not self.mongo_uri.startswith(("mongodb://", "mongodb+srv://")):
+            raise ValueError("MONGO_URI must start with mongodb:// or mongodb+srv://")
         if len(self.secret_key) < 32:
             raise ValueError("SECRET_KEY must be at least 32 characters long")
         if self.mongo_db_name.lower() == "enejistats":
@@ -75,4 +81,12 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    try:
+        return Settings()
+    except ValidationError as exc:
+        problems = []
+        for error in exc.errors(include_input=False, include_url=False):
+            name = "_".join(str(part) for part in error["loc"]).upper()
+            message = error["msg"].removeprefix("Value error, ")
+            problems.append(f"{name} is missing" if error["type"] == "missing" else f"{name} {message}".strip())
+    raise ConfigurationError("; ".join(problems))
