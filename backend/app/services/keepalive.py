@@ -33,6 +33,6 @@ async def run() -> None:
                         response = await client.get(url)
                         if response.status_code >= 400:
                             log.warning("Ping %s answered %s", name, response.status_code)
-                    except httpx.HTTPError as exc:
+                    except (httpx.HTTPError, httpx.InvalidURL) as exc:
                         log.warning("Ping %s failed: %s", name, type(exc).__name__)
             await asyncio.sleep(30)

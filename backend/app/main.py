@@ -25,8 +25,7 @@ except ConfigurationError as problem:
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    await database.check_connection()
-    await database.ensure_indexes()
+    await database.prepare()
     await cache.connect()
     await seed.seed_content()
     await seed.ensure_owner()

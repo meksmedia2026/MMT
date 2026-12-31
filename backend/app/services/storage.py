@@ -1,10 +1,18 @@
 """Photo and video uploads to Cloudinary."""
 import io
+import os
 import secrets
 from urllib.parse import parse_qsl, unquote, urlsplit
 
-import cloudinary
-import cloudinary.uploader
+# The library reads CLOUDINARY_URL by itself on import and stops the whole website when it is mistyped.
+# Hide it for that moment: configure() below passes on the checked value.
+_unchecked = os.environ.pop("CLOUDINARY_URL", None)
+import cloudinary  # noqa: E402
+import cloudinary.uploader  # noqa: E402
+
+if _unchecked is not None:
+    os.environ["CLOUDINARY_URL"] = _unchecked
+
 from fastapi import HTTPException, UploadFile
 from PIL import Image, UnidentifiedImageError
 from starlette.concurrency import run_in_threadpool

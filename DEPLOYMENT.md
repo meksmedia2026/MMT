@@ -53,6 +53,8 @@ After you change a value, press **Save, rebuild, and deploy**. When the service 
 
 **The log says "The website cannot start"?** The same line names the setting that is missing or wrong. Correct it under **Environment** and deploy again.
 
+**Photo uploads are off after changing a value?** A mistyped `CLOUDINARY_URL` no longer stops the website. The log names it and only uploads are off until you correct it.
+
 **Page keeps loading and never opens?** Look at **Logs** in Render. The last lines name the setting that is missing or wrong.
 
 **Emails do not arrive?** Render blocks outgoing email on its Free plan. Customer requests and messages are still saved in the dashboard, but alert emails and the **Email** button on quotations need a paid instance. Download and WhatsApp sharing work on both.
@@ -68,7 +70,7 @@ MMT creates its own database called `meksmediatech`. It never touches the `eneji
 The site starts with a temporary "MM" logo. Change it in one of two ways:
 
 - **In the dashboard**: open **Company settings**, upload your logo, press **Save company details**. It changes straight away.
-- **In the files**: put your logo at `backend/static/brand/logo.png` in place of the temporary one, and upload it to GitHub. Render redeploys by itself.
+- **In the files**: put your logo at `backend/static/brand/logo.png` in place of the temporary one, and upload it to GitHub. Then in Render choose **Manual Deploy**, **Deploy latest commit**.
 
 Every page, the dashboard, browser tab icon, shared-link picture, quotation letterhead and alert email then use it. A logo uploaded in the dashboard is used before the file. A PNG with a clear background, at least 600 pixels wide, works best.
 

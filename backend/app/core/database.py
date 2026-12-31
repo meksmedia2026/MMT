@@ -1,4 +1,5 @@
 """MongoDB connection, indexes and document helpers."""
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from typing import Any
 
@@ -7,7 +8,7 @@ from bson.errors import InvalidId
 from fastapi import HTTPException
 from pymongo import ASCENDING, DESCENDING, AsyncMongoClient
 from pymongo.errors import ConfigurationError as MongoAddressError
-from pymongo.errors import OperationFailure, ServerSelectionTimeoutError
+from pymongo.errors import ConnectionFailure, OperationFailure
 
 from app.core.config import ConfigurationError, get_settings
 
@@ -32,19 +33,33 @@ async def close_db() -> None:
         _client = None
 
 
-async def check_connection() -> None:
-    """Stop the start with a readable reason instead of a long driver error."""
+@contextmanager
+def readable_errors():
+    """Replace long driver errors during the start with one sentence that says what to correct."""
     try:
-        await get_client().admin.command("ping")
-    except OperationFailure:
-        reason = "MongoDB refused the username or password in MONGO_URI"
-    except ServerSelectionTimeoutError:
+        yield
+    except OperationFailure as exc:
+        text = str(exc).lower()
+        if exc.code == 18 or "bad auth" in text or "authentication failed" in text:
+            reason = "MongoDB refused the username or password in MONGO_URI"
+        elif exc.code == 13 or "not authorized" in text or "not allowed" in text:
+            reason = "The MongoDB user in MONGO_URI may not write. In Atlas give it the readWriteAnyDatabase role"
+        else:
+            raise
+    except ConnectionFailure:
         reason = "MongoDB did not answer. In Atlas open Network Access and allow this server's addresses"
     except (MongoAddressError, ValueError):
         reason = "MONGO_URI is not a valid MongoDB address. Special characters in the password must be URL-encoded"
     else:
         return
     raise ConfigurationError(reason)
+
+
+async def prepare() -> None:
+    """Check the connection and the user's rights, and create the indexes."""
+    with readable_errors():
+        await get_client().admin.command("ping")
+        await ensure_indexes()
 
 
 async def ensure_indexes() -> None:

@@ -65,6 +65,9 @@ async def ensure_owner() -> None:
         if await db.admins.count_documents({}) == 0:
             log.warning("No administrator yet. Set ADMIN_EMAIL and ADMIN_PASSWORD and restart")
         return
+    if "@" not in email:
+        log.error("ADMIN_EMAIL is not an email address. No administrator was created or changed")
+        return
     if len(password) < 10:
         log.error("ADMIN_PASSWORD must be at least 10 characters. No administrator was created or changed")
         return

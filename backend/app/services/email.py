@@ -1,5 +1,6 @@
 """Outgoing email over SMTP."""
 import smtplib
+import socket
 import ssl
 from email.message import EmailMessage
 from email.utils import formataddr
@@ -62,6 +63,11 @@ async def send_email(to: str, subject: str, text: str, html: str | None = None, 
         raise EmailError("The mail account refused the sign-in. Check SMTP_EMAIL and SMTP_PASSWORD") from exc
     except smtplib.SMTPRecipientsRefused as exc:
         raise EmailError("The mail server refused that address") from exc
+    except socket.gaierror as exc:
+        log.error("Mail server name not found: %s", settings.smtp_host)
+        raise EmailError("The mail server was not found. Check SMTP_HOST") from exc
+    except UnicodeError as exc:
+        raise EmailError("SMTP_EMAIL or SMTP_PASSWORD contains a character the mail server cannot accept") from exc
     except (TimeoutError, ConnectionRefusedError) as exc:
         log.error("Mail server unreachable: %s. Free Render services block outgoing email", exc)
         raise EmailError("This server cannot reach the mail server. Render's Free plan blocks outgoing email") from exc
